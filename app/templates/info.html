@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ {'about':'About','privacy':'Privacy policy','terms':'Terms & disclaimer'}[page] }}{% endblock %}
+{% block body %}
+<section class="panel prose">
+{% if page == 'about' %}<h1>About ScamShield AI</h1>
+<p>ScamShield AI helps people in India review suspicious messages, job offers, emails, payment requests and URLs. It combines rules that explain common warning signs with independently trained SMS spam and URL phishing classifiers.</p>
+<p>English is the initial evaluated language. Submitted URLs are processed locally as text. A scan cannot verify an identity, visit a site, inspect an attachment or confirm a payment.</p>
+{% elif page == 'privacy' %}<h1>Privacy policy</h1>
+<p>Guest submissions are processed to generate a response. A short-lived signed token lets you export a PDF without creating a history record. For a signed-in account, scan storage is opt-in and saves a redacted preview, scores and explanation.</p>
+<p>Automated redaction masks common identifiers but can miss names and unusual formats. Remove personal information, banking details, passwords, OTPs and PINs before submitting.</p>
+<p>Account information consists of username, email, a password hash and account timestamps. Scan and account records remain until you delete them. Deleting an account removes its scans, feedback and community reports. Security events can remain without an account link. Deployment operators may retain backups under their own documented schedule.</p>
+<p>Community descriptions and feedback are visible to authorized reviewers after redaction. Public community statistics contain approved category counts only.</p>
+{% else %}<h1>Terms & disclaimer</h1>
+<p>Use ScamShield AI for educational and defensive review. Results are advisory estimates that can miss real scams and can flag legitimate material. Verify important requests independently.</p>
+<p>ScamShield AI is an independent project. Its reports carry no official bank, police or government status. Never submit another person’s private data without authorization.</p>
+<p><a href="https://cybercrime.gov.in/">National Cyber Crime Reporting Portal ↗</a></p>
+{% endif %}
+</section>
+{% endblock %}

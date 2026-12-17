@@ -9,13 +9,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def settings():
     load_dotenv(ROOT / ".env")
-    production = os.getenv("APP_ENV") == "production"
+    environment = os.getenv("APP_ENV", "development")
+    if environment not in {"development", "production"}:
+        raise RuntimeError("APP_ENV must be development or production.")
+    production = environment == "production"
     secret = os.getenv("SECRET_KEY") or ""
     database = os.getenv("DATABASE_URL") or ""
     storage = os.getenv("RATELIMIT_STORAGE_URI", "memory://")
     hosts = os.getenv("TRUSTED_HOSTS", "127.0.0.1,localhost")
-    if production and (len(secret) < 32 or not database.startswith("mysql+") or
-                       storage == "memory://" or not hosts.strip()):
+    if production and (
+        len(secret) < 32
+        or not database.startswith("mysql+")
+        or storage == "memory://"
+        or not hosts.strip()
+    ):
         raise RuntimeError("Configure a strong secret, MySQL, trusted hosts and shared rate limiting.")
     return {
         "SECRET_KEY": secret or secrets.token_hex(32),

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ScamShield AI helps you review suspicious messages, job offers, payment requests and URLs.">
+<title>{% block title %}Think Before You Trust{% endblock %} · ScamShield AI</title>
+<link rel="icon" href="{{ url_for('static', filename='icons/shield.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+<script src="{{ url_for('static', filename='site.js') }}" defer></script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell nav">
+<a class="brand" href="{{ url_for('main.home') }}"><span class="brand-mark" aria-hidden="true"></span>ScamShield <span>AI</span></a>
+<button type="button" class="nav-toggle secondary" aria-expanded="false" aria-controls="main-nav">Menu</button>
+<nav id="main-nav" aria-label="Main navigation">
+<a href="{{ url_for('scanner.hub') }}">Scanners</a>
+<a href="{{ url_for('main.awareness') }}">Awareness</a>
+<a href="{{ url_for('main.community') }}">Community</a>
+{% if current_user.is_authenticated %}
+<a href="{{ url_for('dashboard.index') }}">Dashboard</a>
+<a href="{{ url_for('dashboard.history') }}">History</a>
+<a href="{{ url_for('auth.profile') }}">Profile</a>
+{% if current_user.role == 'admin' %}<a href="{{ url_for('admin.index') }}">Admin</a>{% endif %}
+{% endif %}
+</nav>
+<div class="nav-actions">
+<button type="button" class="theme-button secondary" aria-label="Switch theme" title="Switch theme" hidden><span aria-hidden="true">☼</span></button>
+{% if current_user.is_authenticated %}
+<form action="{{ url_for('auth.sign_out') }}" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary">Sign out</button>
+</form>
+{% else %}<a class="nav-login" href="{{ url_for('auth.sign_in') }}">Sign in</a>
+<a class="button small nav-start" href="{{ url_for('scanner.scan', kind='auto') }}">Start a scan</a>{% endif %}
+</div></div></header>
+<main class="{% block main_class %}shell main-content{% endblock %}" id="main">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}<div class="notices" aria-live="polite">{% for category, message in messages %}
+<p role="{{ 'alert' if category == 'error' else 'status' }}" class="notice {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+{% endwith %}
+{% block body %}{% endblock %}
+</main>
+<footer><div class="shell footer"><div><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>ScamShield <span>AI</span></a><p>Think Before You Trust.</p></div>
+<nav aria-label="Footer"><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms & disclaimer</a></nav>
+</div></footer>
+</body></html>

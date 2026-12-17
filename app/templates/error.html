@@ -1,4 +1,7 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><title>{{ error.code }} | ScamShield AI</title>
-<h1>{{ error.name }}</h1><p><a href="/">Return home</a></p>
-</html>
+{% extends "base.html" %}
+{% block title %}{{ error.code }} · {{ error.name }}{% endblock %}
+{% block body %}
+<section class="panel narrow"><p class="eyebrow">Error {{ error.code }}</p><h1>{{ error.name }}</h1>
+<p>{{ {400:'Check your input. If the form expired, reopen it and try again.',403:'Your account does not have access to this page.',404:'The page may have moved or the record may be unavailable.',405:'This action is unavailable for the current request.',413:'This submission exceeds the maximum request size.',429:'Too many requests. Wait briefly and try again.',500:'Something went wrong. Try again in a moment.'}.get(error.code, 'Please try again.') }}</p>
+<a class="button" href="/">Return home</a></section>
+{% endblock %}

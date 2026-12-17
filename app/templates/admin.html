@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Administration{% endblock %}
+{% block body %}
+<p class="eyebrow">Administration</p><h1>Operations</h1>
+<div class="grid three stats"><div class="panel"><p>Registered users</p><strong>{{ users }}</strong></div>
+<div class="panel"><p>Saved scans</p><strong>{{ categories.values() | sum }}</strong></div>
+<div class="panel"><p>Database</p><strong>{{ 'Ready' if healthy else 'Unavailable' }}</strong></div></div>
+<div class="grid two spaced"><section class="panel"><h2>Models & evaluation</h2>
+{% for model in models %}<p><strong>{{ model.scanner | title }} · {{ model.algorithm }}</strong><br>Version {{ model.version }} · {{ model.dataset }}<br>Held-out F1 {{ "%.3f"|format(model.test.f1) }} · Recall {{ "%.3f"|format(model.test.recall) }}</p>{% else %}<p>No active model artifacts found.</p>{% endfor %}
+{% if tracked_models %}<details><summary>Models referenced by saved scans</summary><ul>{% for model in tracked_models %}<li>{{ model.scanner_type }} · {{ model.version }}</li>{% endfor %}</ul></details>{% endif %}
+</section><section class="panel"><h2>Scan categories</h2><ul class="feature-list">{% for category, total in categories.items() %}<li>{{ category }} <strong>{{ total }}</strong></li>{% else %}<li>No saved scans.</li>{% endfor %}</ul></section></div>
+<section class="panel spaced"><h2>Moderation queue</h2>
+{% for report in reports.items %}<article class="signal"><div><span class="chip">{{ report.moderation_status | title }}</span><h3>{{ report.scam_category }}</h3><p class="preview">{{ report.redacted_description }}</p>
+{% if report.redacted_sender %}<p>Sender details · {{ report.redacted_sender }}</p>{% endif %}
+<p class="hint">{{ report.region or 'Region unspecified' }}{% if report.incident_date %} · {{ report.incident_date }}{% endif %}{% if report.reported_loss_inr is not none %} · ₹{{ report.reported_loss_inr }}{% endif %}</p>
+<form class="actions" method="post" action="{{ url_for('admin.review_report', report_id=report.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button name="decision" value="approved" class="secondary">Approve category count</button><button name="decision" value="rejected" class="danger">Reject</button></form></div></article>
+{% else %}<p>No reports to review.</p>{% endfor %}
+{% if reports.pages > 1 %}<nav class="actions spaced" aria-label="Report pages">
+{% if reports.has_prev %}<a href="{{ url_for('admin.index', page=reports.prev_num) }}">Previous</a>{% endif %}<span>Page {{ reports.page }} of {{ reports.pages }}</span>{% if reports.has_next %}<a href="{{ url_for('admin.index', page=reports.next_num) }}">Next</a>{% endif %}</nav>{% endif %}
+</section>
+<div class="grid two spaced">
+<section class="panel"><h2>Recent feedback</h2>
+{% for item in feedback_rows %}<article class="signal"><div><h3>{{ item.feedback_type }} · {{ item.review_status }}</h3><p class="preview">{{ item.redacted_comments }}</p>{% if item.review_status == 'pending' %}
+<form method="post" action="{{ url_for('admin.review_feedback', feedback_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="small secondary">Mark reviewed</button></form>{% endif %}</div></article>
+{% else %}<p>No feedback submitted.</p>{% endfor %}</section>
+<section class="panel"><h2>Recent security events</h2><ul class="feature-list">{% for event in events %}<li>{{ event.action | replace('_',' ') }} <span>{{ event.created_at | ist }}</span></li>{% else %}<li>No events yet.</li>{% endfor %}</ul></section>
+</div>
+<section class="panel spaced"><h2>Awareness articles</h2>
+{% for item in articles + [none] %}
+<details class="spaced"><summary>{{ item.title if item else 'New article' }}</summary>
+<form method="post" class="stack spaced" action="{{ url_for('admin.article', article_id=item.id) if item else url_for('admin.article') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Title<input name="title" required maxlength="120" value="{{ item.title if item else '' }}"></label>
+<label>Slug<input name="slug" required maxlength="100" value="{{ item.slug if item else '' }}"></label>
+<label>Category<input name="category" required maxlength="64" value="{{ item.category if item else '' }}"></label>
+<label>Article text<textarea name="content" maxlength="3500" rows="5" required>{{ item.content if item else '' }}</textarea></label>
+<label>Source URL<input name="source_url" type="url" maxlength="500" value="{{ item.source_url or '' if item else '' }}"></label>
+<label class="check"><input type="checkbox" name="published" value="yes" {% if item and item.is_published %}checked{% endif %}> Publish this article</label>
+<div class="actions"><button>Save article</button>{% if item %}<button class="danger" name="action" value="delete" formnovalidate>Delete article</button>{% endif %}</div>
+</form></details>{% endfor %}
+</section>
+{% endblock %}

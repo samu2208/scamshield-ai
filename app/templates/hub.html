@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Scanners{% endblock %}
+{% block body %}
+<p class="eyebrow">Scan workspace</p><h1>Choose a scanner</h1>
+<p class="page-intro">Start with a quick scan for an unfamiliar message, or choose a scanner that matches what you received.</p>
+<div class="grid scanner-grid">
+{% for kind, scanner in scanners.items() %}
+<a class="panel scanner-card" href="{{ url_for('scanner.scan', kind=kind) }}">
+<div class="card-top"><span class="module-icon icon-{{ kind }}" aria-hidden="true"><span class="lucide" data-icon="{{ {'auto':'scan-line','job':'briefcase-business','message':'message-square-text','email':'mail','upi':'banknote','url':'link-2'}[kind] }}"></span></span><span class="card-arrow" aria-hidden="true">↗</span></div>
+<h2>{{ scanner[0] }}</h2><p>{{ scanner[1] }}</p></a>{% endfor %}
+</div>
+{% endblock %}

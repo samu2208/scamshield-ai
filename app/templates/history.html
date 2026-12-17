@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Scan history{% endblock %}
+{% block body %}
+<div class="section-title"><div><p class="eyebrow">Your activity</p><h1>Scan history</h1></div><a class="button secondary" href="{{ url_for('dashboard.export_csv', **filters) }}">Export CSV</a></div>
+<form method="get" class="panel filter-grid">
+<label>Search<input name="q" maxlength="120" value="{{ filters.get('q','') }}" placeholder="Search redacted results"></label>
+<label>Category<input name="category" maxlength="64" value="{{ filters.get('category','') }}"></label>
+<label>Risk level<select name="risk"><option value="">All levels</option>{% for risk in risk_levels %}<option {% if filters.get('risk') == risk %}selected{% endif %}>{{ risk }}</option>{% endfor %}</select></label>
+<label>From<input type="date" name="from" value="{{ filters.get('from','') }}"></label><label>To<input type="date" name="to" value="{{ filters.get('to','') }}"></label><button>Filter</button>
+</form>
+{% if scans.items %}
+<div class="panel spaced table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Category</th><th scope="col">Risk</th><th scope="col">Actions</th></tr></thead><tbody>
+{% for scan in scans.items %}<tr><td>{{ scan.created_at | ist }}</td><td>{{ scan.predicted_category }}</td><td>{{ scan.risk_level | title }} · {{ scan.risk_score }}/100</td><td><div class="actions"><a href="{{ url_for('scanner.details', scan_id=scan.id) }}">Open</a>
+<form method="post" action="{{ url_for('dashboard.delete', scan_id=scan.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary small">Delete</button></form></div></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="panel empty spaced">No scans match these filters.</p>{% endif %}
+{% if scans.pages > 1 %}<nav class="actions spaced" aria-label="History pages">
+{% if scans.has_prev %}<a href="{{ url_for('dashboard.history', page=scans.prev_num, **filters) }}">Previous</a>{% endif %}<span>Page {{ scans.page }} of {{ scans.pages }}</span>{% if scans.has_next %}<a href="{{ url_for('dashboard.history', page=scans.next_num, **filters) }}">Next</a>{% endif %}</nav>{% endif %}
+<details class="panel spaced"><summary>Delete all saved scans</summary><form method="post" action="{{ url_for('dashboard.clear') }}" class="stack spaced">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Type DELETE to confirm<input name="confirm" required pattern="DELETE"></label><div><button class="danger">Delete scan history</button></div></form></details>
+{% endblock %}

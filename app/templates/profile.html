@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block body %}
+<h1>Profile</h1>
+<div class="grid">
+{% for action, title in [('details','Account details'),('password','Change password'),('delete','Delete account')] %}
+<section class="panel"><h2>{{ title }}</h2>
+<form method="post" class="stack">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="action" value="{{ action }}">
+{% if action == 'details' %}
+<label>Username<input name="username" required maxlength="32" value="{{ current_user.username }}"></label>
+<label>Email<input type="email" name="email" required maxlength="254" value="{{ current_user.email }}"></label>
+{% elif action == 'password' %}
+<label>New password<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+{% else %}<p>Deleting your account removes your saved scans, feedback and community reports.</p><label>Type DELETE<input name="confirm" required pattern="DELETE"></label>{% endif %}
+<label>Current password<input type="password" name="current_password" required maxlength="128" autocomplete="current-password"></label>
+<button class="{{ 'danger' if action == 'delete' else '' }}">{{ title }}</button>
+</form>
+</section>
+{% endfor %}
+</div>
+{% endblock %}

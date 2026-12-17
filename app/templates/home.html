@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Think Before You Trust{% endblock %}
+{% block main_class %}landing{% endblock %}
+{% block body %}
+<section class="hero"><div class="shell hero-inner">
+<div class="hero-copy">
+<p class="eyebrow"><span></span> Digital scam detection</p>
+<h1>Think before<br>you <em>trust.</em></h1>
+<p class="hero-summary">Check suspicious messages, job offers, payment requests and links. See the warning signs and decide what to verify next.</p>
+<div class="actions"><a class="button" href="{{ url_for('scanner.scan', kind='auto') }}">Scan something <span aria-hidden="true">↗</span></a>
+<a class="button secondary" href="#scanners">Explore scanners</a></div>
+<p class="hero-note"><span aria-hidden="true">✓</span> Guest scans need no account</p>
+</div>
+<div class="hero-art" aria-hidden="true">
+<div class="scanner-orbit orbit-one"></div><div class="scanner-orbit orbit-two"></div><div class="scanner-orbit orbit-three"></div>
+<div class="hero-shield"><div class="inner-shield"><span></span></div></div>
+<div class="orbit-dot dot-a"></div><div class="orbit-dot dot-b"></div><div class="orbit-dot dot-c"></div>
+<div class="art-tag tag-one"><span></span> Text classification</div>
+<div class="art-tag tag-two"><span></span> Offline link checks</div>
+<div class="art-tag tag-three"><span></span> Explainable signals</div>
+</div>
+</div></section>
+<section class="shell section-space" id="scanners">
+<div class="section-title"><div><p class="eyebrow">Scanners</p><h2>What looks suspicious?</h2></div><a href="{{ url_for('scanner.hub') }}">View all scanners <span aria-hidden="true">↗</span></a></div>
+<div class="grid scanner-grid">
+{% for kind, scanner in scanners.items() %}
+<a class="panel scanner-card" href="{{ url_for('scanner.scan', kind=kind) }}">
+<div class="card-top"><span class="module-icon icon-{{ kind }}" aria-hidden="true"><span class="lucide" data-icon="{{ {'auto':'scan-line','job':'briefcase-business','message':'message-square-text','email':'mail','upi':'banknote','url':'link-2'}[kind] }}"></span></span><span class="card-arrow" aria-hidden="true">↗</span></div>
+<h3>{{ scanner[0] }}</h3><p>{{ scanner[1] }}</p>
+</a>{% endfor %}
+</div>
+</section>
+<section class="shell section-space">
+<div class="section-title"><div><p class="eyebrow">How it works</p><h2>From a hunch to a next step</h2></div></div>
+<div class="grid three">
+<div class="panel"><h3>Submit the details</h3><p>Paste a message or fill in the fields that identify the request. Leave out private credentials.</p></div>
+<div class="panel"><h3>Review the evidence</h3><p>See which rules matched and which features influenced a trained SMS or URL model.</p></div>
+<div class="panel"><h3>Verify independently</h3><p>Follow the suggested steps and check important requests through channels you already trust.</p></div>
+</div>
+</section>
+<section class="shell section-space landing-strip"><div><p class="eyebrow">Safety in India</p><h2>Know what to do after a scam</h2><p>Find practical guidance for UPI requests, job offers, suspicious emails and reporting cyber fraud.</p></div>
+<a class="button secondary" href="{{ url_for('main.awareness') }}">Open awareness centre <span aria-hidden="true">↗</span></a></section>
+<section class="shell section-space"><h2>Your scan history is optional</h2><p class="muted">Guest scans are processed without saving a record. Signed-in users can choose to save a redacted result, export it or delete it.</p><a href="/privacy">Read the privacy policy</a></section>
+{% endblock %}

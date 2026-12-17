@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Community reports{% endblock %}
+{% block body %}
+<p class="eyebrow">Community intelligence</p><h1>Community reports</h1>
+<p class="page-intro">Share a suspected incident for moderator review. Published counts reflect community submissions and may include unverified reports.</p>
+<div class="grid two"><section class="panel">
+<h2>Submit a report</h2>
+{% if current_user.is_authenticated %}
+<form method="post" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Category<select name="category" required><option value="">Choose a category</option>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></label>
+<label>Description<textarea name="description" maxlength="2000" minlength="12" rows="5" required></textarea></label>
+<label>Redacted sender details <small>Optional</small><input name="sender" maxlength="255"></label>
+<label>Incident date <small>Optional</small><input type="date" name="incident_date"></label>
+<label>Reported loss (₹) <small>Optional</small><input type="number" name="loss" min="0" step=".01" max="9999999999.99"></label>
+<label>State or union territory <small>Optional</small><select name="region"><option value="">Select region</option>{% for region in regions %}<option>{{ region }}</option>{% endfor %}</select></label>
+<label class="check"><input type="checkbox" name="consent" value="yes" required> I consent to inclusion in anonymized community counts.</label>
+<p class="hint">Remove personal information and credentials before submitting. Use the national portal to report a crime.</p>
+<div><button>Send for review</button></div>
+</form>{% else %}<p>Sign in to submit an incident for review.</p><a class="button secondary" href="{{ url_for('auth.sign_in') }}">Sign in</a>{% endif %}
+</section><section class="panel"><h2>Approved reports by category</h2>
+<ul class="feature-list">{% for category, count in totals %}<li>{{ category }} <strong>{{ count }}</strong></li>{% else %}<li>No approved community reports yet.</li>{% endfor %}</ul>
+</section></div>
+{% endblock %}

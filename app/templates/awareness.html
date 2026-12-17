@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Awareness centre{% endblock %}
+{% block body %}
+<p class="eyebrow">Digital safety in India</p><h1>Awareness centre</h1><p class="page-intro">Practical ways to recognise common scam patterns and act after an incident.</p>
+<section class="panel emergency"><div><h2>Reporting financial cyber fraud</h2><p>{{ resources[0][1] }}</p><a href="{{ resources[0][2] }}">Ministry of Home Affairs guidance ↗</a></div><a class="button" href="https://cybercrime.gov.in/">Open reporting portal ↗</a></section>
+<div class="grid three spaced">{% for heading, description, link in resources[1:] %}
+<section class="panel"><h2>{{ heading }}</h2><p>{{ description }}</p><a href="{{ link }}">Official guidance ↗</a></section>{% endfor %}
+{% for article in articles %}<article class="panel"><h2>{{ article.title }}</h2><p class="preview">{{ article.content }}</p>{% if article.source_url %}<a href="{{ article.source_url }}">Article source ↗</a>{% endif %}</article>{% endfor %}</div>
+<p class="hint spaced">These articles provide educational guidance. They do not track live incidents.</p>
+{% endblock %}

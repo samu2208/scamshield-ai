@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Scan results{% endblock %}
+{% block body %}
+<a class="back" href="{{ url_for('scanner.scan', kind=result.scanner) }}">← Scan again</a>
+<div class="section-title"><div><p class="eyebrow">Scan assessment</p><h1>Scan results</h1></div>
+{% if scan_id %}<a class="button secondary" href="{{ url_for('scanner.saved_pdf', scan_id=scan_id) }}">Download PDF</a>
+{% else %}<form action="{{ url_for('scanner.guest_pdf') }}" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="report" value="{{ guest_token }}"><button class="secondary">Download PDF</button></form>{% endif %}
+</div>
+<div class="panel assessment risk-{{ result.risk_level | replace(' ', '-') }}">
+<div><span class="risk-number">{{ result.risk_score }}</span><span class="muted"> / 100</span></div>
+<div><h2>{{ result.risk_level | title }} estimated risk</h2><p>{{ result.category }} · {{ result.model_status }}{% if scanned_at %} · {{ scanned_at | ist }}{% endif %}</p>
+<meter min="0" max="100" value="{{ result.risk_score }}" aria-label="Estimated risk score">{{ result.risk_score }}</meter></div>
+</div>
+<div class="grid two result-grid">
+<section class="panel"><h2>Warning indicators</h2>
+{% for flag in result.indicators %}<article class="signal"><span class="chip">+{{ flag.points }}</span><div><h3>{{ flag.name }}</h3><p>{{ flag.detail }}</p></div></article>
+{% else %}<p class="muted">No configured warning indicators matched.</p>{% endfor %}
+<p class="hint">Rule score {{ result.rules_points }}/100. The displayed risk takes the higher of the rule score and model signal.</p></section>
+<section class="panel"><h2>Model explanation</h2>
+{% if result.model_version %}
+<p>Estimated {{ result.model_target }} signal <strong>{{ "%.1f"|format(result.model_probability * 100) }}%</strong>. Risk contribution {{ result.model_points }}/100.</p>
+<p class="hint">Model {{ result.model_version }}{% if result.model_threshold is defined %} · {{ 'Above' if result.model_flagged else 'Below' }} the model’s {{ "%.0f"|format(result.model_threshold * 100) }}% flagging threshold{% endif %}<br>{{ result.contribution_unit }}</p>
+<ul class="feature-list">{% for item in result.contributions %}<li><strong>{{ item.feature }}</strong><span>{{ item.direction }} · {{ "%+.4f"|format(item.effect) }}</span></li>{% else %}<li>No feature contributions available for this input.</li>{% endfor %}</ul>
+{% else %}<p class="muted">This assessment has rule-based evidence only. A trained-model probability is unavailable for this result.</p>{% endif %}
+</section>
+<section class="panel"><h2>Recommended next steps</h2><ol>{% for action in result.recommendations %}<li>{{ action }}</li>{% endfor %}</ol><p class="hint">{{ result.advisory }}</p></section>
+<section class="panel"><h2>Redacted submission</h2><p class="preview">{{ result.preview }}</p></section>
+</div>
+{% if scan_id %}<section class="panel spaced"><h2>Was this assessment accurate?</h2>
+<form class="stack" method="post" action="{{ url_for('main.feedback', scan_id=scan_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Feedback<select name="feedback_type" required><option value="">Choose a response</option>{% for kind in ['correct','incorrect','false positive','false negative'] %}<option>{{ kind }}</option>{% endfor %}</select></label>
+<label>Comments <small>Optional</small><textarea name="comments" rows="2" maxlength="1000"></textarea></label><div><button class="secondary">Send feedback</button></div></form>
+</section>{% endif %}
+{% endblock %}

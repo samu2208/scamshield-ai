@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ scanner[0] }} scanner{% endblock %}
+{% block body %}
+<a class="back" href="{{ url_for('scanner.hub') }}">← All scanners</a>
+<div class="workspace">
+<aside class="panel side"><h2>Scanners</h2><nav aria-label="Scanner navigation">
+{% for key, item in scanners.items() %}<a href="{{ url_for('scanner.scan', kind=key) }}" {% if kind == key %}aria-current="page"{% endif %}>{{ item[0] }}</a>{% endfor %}
+</nav></aside>
+<section>
+<p class="eyebrow">Scan workspace</p><h1>{{ scanner[0] }}</h1><p class="page-intro">{{ scanner[1] }}</p>
+<form method="post" class="panel stack scan-form" data-scan-form>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for name, label, limit, required in fields %}
+<label>{{ label }}{% if not required %} <small>Optional</small>{% endif %}
+{% if limit > 500 and name not in ['url','website'] %}
+<textarea name="{{ name }}" rows="{{ 7 if required else 3 }}" maxlength="{{ limit }}" {% if required %}required{% endif %} placeholder="{{ 'Paste the suspicious content here…' if required else '' }}">{{ values.get(name, '') }}</textarea>
+{% else %}<input name="{{ name }}" maxlength="{{ limit }}" value="{{ values.get(name, '') }}" {% if required %}required{% endif %} {% if name in ['url','website'] %}inputmode="url" placeholder="https://example.org"{% endif %}>{% endif %}
+</label>
+{% endfor %}
+{% if kind != 'url' %}<p class="hint">Remove OTPs, PINs, passwords, account numbers and other private details before submitting.</p>{% else %}<p class="hint">Links are analysed offline. HTTPS alone gives no assurance about the site.</p>{% endif %}
+{% if current_user.is_authenticated %}<label class="check"><input type="checkbox" name="save" value="yes" {% if values.get('save') %}checked{% endif %}> Save a redacted copy to my history</label>{% endif %}
+<div class="actions"><button data-scan-button>Analyse {{ 'URL' if kind == 'url' else 'submission' }} <span aria-hidden="true">↗</span></button><span data-loading hidden role="status">Analysing…</span></div>
+</form>
+</section></div>
+{% endblock %}

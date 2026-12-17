@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block head %}<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>{% endblock %}
+{% block body %}
+<div class="section-title"><div><p class="eyebrow">Your activity</p><h1>Dashboard</h1></div><a class="button" href="{{ url_for('scanner.hub') }}">New scan ↗</a></div>
+<div class="grid three stats">
+{% for title, value in [('Saved scans', data.total), ('High or very high risk', data.high), ('Low risk', data.low)] %}
+<div class="panel"><p>{{ title }}</p><strong>{{ value }}</strong></div>{% endfor %}
+</div>
+{% if data.total %}
+<div class="grid three spaced">
+<section class="panel chart-panel"><h2>Scam categories</h2><div><canvas data-chart="doughnut" data-points="{{ data.categories | tojson | forceescape }}" aria-label="Doughnut chart of scam categories" role="img"></canvas></div>
+<details><summary>Chart data</summary><ul>{% for label, count in data.categories.items() %}<li>{{ label }} · {{ count }}</li>{% endfor %}</ul></details></section>
+<section class="panel chart-panel"><h2>Monthly scans</h2><div><canvas data-chart="line" data-points="{{ data.months | tojson | forceescape }}" aria-label="Monthly scans over six months" role="img"></canvas></div>
+<details><summary>Chart data</summary><ul>{% for label, count in data.months.items() %}<li>{{ label }} · {{ count }}</li>{% endfor %}</ul></details></section>
+<section class="panel chart-panel"><h2>Top warning signs</h2>{% if data.warnings %}<div><canvas data-chart="bar" data-points="{{ data.warnings | tojson | forceescape }}" aria-label="Bar chart of warning indicators" role="img"></canvas></div>
+<details><summary>Chart data</summary><ul>{% for label, count in data.warnings.items() %}<li>{{ label }} · {{ count }}</li>{% endfor %}</ul></details>{% else %}<p class="muted">No warning indicators matched in your saved scans.</p>{% endif %}</section>
+</div>
+<div class="grid two spaced">
+<section class="panel"><h2>Recent scans</h2><ul class="feature-list">{% for scan in data.recent %}<li><a href="{{ url_for('scanner.details', scan_id=scan.id) }}">{{ scan.category }}</a><span>{{ scan.risk_score }}/100 · {{ scan.risk_level }}</span></li>{% endfor %}</ul><a href="{{ url_for('dashboard.history') }}">View history ↗</a></section>
+<section class="panel"><h2>Recommendations from your last scan</h2><ul>{% for item in data.recommendations %}<li>{{ item }}</li>{% endfor %}</ul></section>
+</div>
+{% else %}<section class="panel empty spaced"><h2>No saved scans yet</h2><p>Select “Save a redacted copy to my history” on a scan to see activity here.</p><a class="button secondary" href="{{ url_for('scanner.hub') }}">Choose a scanner</a></section>{% endif %}
+<div class="actions spaced"><a class="button secondary" href="{{ url_for('scanner.scan', kind='message') }}">SMS & WhatsApp</a><a class="button secondary" href="{{ url_for('scanner.scan', kind='upi') }}">UPI & payments</a><a class="button secondary" href="{{ url_for('scanner.scan', kind='url') }}">Suspicious URL</a></div>
+{% endblock %}
