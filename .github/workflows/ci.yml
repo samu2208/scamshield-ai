@@ -30,3 +30,23 @@ jobs:
       - run: flask --app run.py db upgrade && flask --app run.py db check
       - run: python -m scripts.mysql_smoke
       - run: pip-audit --no-deps -r requirements.txt
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure private test services
+        run: |
+          umask 077
+          for key in MYSQL_ROOT_PASSWORD MYSQL_PASSWORD SECRET_KEY; do
+            printf '%s=%s\n' "$key" "$(openssl rand -hex 24)"
+          done > .env.docker.local
+      - name: Build and train in Docker
+        run: docker compose --env-file .env.docker.local run --rm --build train
+      - name: Start the Compose stack
+        run: docker compose --env-file .env.docker.local up --build -d --wait --wait-timeout 120
+      - name: Check the database and inference models
+        run: |
+          curl -fsS http://127.0.0.1:5080/api/v1/health
+          curl -fsS http://127.0.0.1:5080/api/v1/models | python -c 'import json,sys; data=json.load(sys.stdin)["data"]; assert {m["scanner"] for m in data} == {"message", "url"}'
+      - if: always()
+        run: docker compose --env-file .env.docker.local down

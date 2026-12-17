@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 
 from flask import abort
@@ -6,7 +6,7 @@ from flask import abort
 from ..extensions import db
 from ..models import Feedback, ScamReport
 from .privacy import sanitize
-from .records import owned_scan
+from .records import IST, owned_scan
 from .rules import CATEGORIES
 
 REPORT_CATEGORIES = (*CATEGORIES, "Other suspicious message")
@@ -82,7 +82,7 @@ def submit_report(owner, payload):
             or loss.as_tuple().exponent < -2
         ):
             raise ValueError
-        if incident_date and incident_date > date.today():
+        if incident_date and incident_date > datetime.now(IST).date():
             raise ValueError
     except (ValueError, InvalidOperation):
         raise ValueError(

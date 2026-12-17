@@ -20,12 +20,12 @@ page.on("console", (event) => {
 const name = "browser_" + randomBytes(5).toString("hex");
 const email = name + "@example.org";
 const password = "Temporary browser verification only";
-const visit = (path) => page.goto(new URL(path, base));
+const visit = (path) => page.goto(new URL(path, base).href);
 const heading = (label) => page.getByRole("heading", { name: label, exact: true });
 let signedIn = false;
 
 async function capture(target, name) {
-  if (screenshots) await target.screenshot({ path: resolve(screenshots, name) });
+  if (screenshots) await target.screenshot({ path: resolve(screenshots, name), fullPage: name === "mobile-scanner.png" });
 }
 
 async function save(scanner, label, value) {
@@ -61,6 +61,9 @@ try {
   const pdf = await download;
   assert.match(pdf.suggestedFilename(), /^scamshield-.*\.pdf$/);
   assert.equal(await pdf.failure(), null);
+  await page.getByLabel("Feedback", { exact: true }).selectOption("correct");
+  await page.getByRole("button", { name: "Send feedback", exact: true }).click();
+  await page.getByText("Feedback saved.", { exact: true }).waitFor();
   await save("message", "Message", "Meet at the library after class. I will bring the notebook.");
   await save("upi", "Payment request or message", "Approve this collect request immediately to receive your refund.");
   await save("job", "Job description", "A refundable training fee is due and you are offered direct joining.");
@@ -79,7 +82,7 @@ try {
   assert.equal(await page.locator("tbody tr").count(), 4);
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await mobile.goto(new URL("/scan/upi", base));
+  await mobile.goto(new URL("/scan/upi", base).href);
   await mobile.getByRole("heading", { name: "UPI & payments", exact: true }).waitFor();
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
   await capture(mobile, "mobile-scanner.png");
