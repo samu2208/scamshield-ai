@@ -9,3 +9,6 @@ instance/
 ml/datasets/*
 ml/artifacts/
 .DS_Store
+.env.*
+!.env.example
+!.env.docker.example

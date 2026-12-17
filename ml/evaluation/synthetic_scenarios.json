@@ -1,0 +1,110 @@
+{
+  "scope": "Synthetic demonstration and model-behavior checks. No population accuracy estimate.",
+  "results": [
+    {
+      "scenario": "SMS social coordination",
+      "scanner": "message",
+      "risk_score": 1,
+      "risk_level": "low",
+      "model_probability": 0.0087,
+      "model_flagged": false,
+      "model_version": "671b9a6eb4dd489e",
+      "rule_indicators": []
+    },
+    {
+      "scenario": "SMS unsolicited reward",
+      "scanner": "message",
+      "risk_score": 35,
+      "risk_level": "moderate",
+      "model_probability": 0.5407,
+      "model_flagged": true,
+      "model_version": "671b9a6eb4dd489e",
+      "rule_indicators": [
+        "Guaranteed reward"
+      ]
+    },
+    {
+      "scenario": "Routine job posting",
+      "scanner": "job",
+      "risk_score": 30,
+      "risk_level": "moderate",
+      "model_probability": 0.0993,
+      "model_flagged": false,
+      "model_version": "8fbed1fba632113d",
+      "rule_indicators": []
+    },
+    {
+      "scenario": "Recruitment fee request",
+      "scanner": "job",
+      "risk_score": 91,
+      "risk_level": "very high",
+      "model_probability": 0.4121,
+      "model_flagged": true,
+      "model_version": "8fbed1fba632113d",
+      "rule_indicators": [
+        "Recruitment fee",
+        "Unusual hiring process",
+        "Company missing"
+      ]
+    },
+    {
+      "scenario": "Routine email",
+      "scanner": "email",
+      "risk_score": 41,
+      "risk_level": "moderate",
+      "model_probability": 0.3765,
+      "model_flagged": false,
+      "model_version": "e198f3a48eb64cbe",
+      "rule_indicators": []
+    },
+    {
+      "scenario": "Email credential request",
+      "scanner": "email",
+      "risk_score": 94,
+      "risk_level": "very high",
+      "model_probability": 0.9322,
+      "model_flagged": true,
+      "model_version": "e198f3a48eb64cbe",
+      "rule_indicators": [
+        "Credential request",
+        "Time pressure",
+        "Service threat"
+      ]
+    },
+    {
+      "scenario": "Reserved example domain",
+      "scanner": "url",
+      "risk_score": 31,
+      "risk_level": "moderate",
+      "model_probability": 0.2567,
+      "model_flagged": false,
+      "model_version": "3026f82f0a0d607d",
+      "rule_indicators": []
+    },
+    {
+      "scenario": "Constructed domain with credential terms",
+      "scanner": "url",
+      "risk_score": 100,
+      "risk_level": "very high",
+      "model_probability": 0.9997,
+      "model_flagged": true,
+      "model_version": "3026f82f0a0d607d",
+      "rule_indicators": [
+        "Credential-related words"
+      ]
+    },
+    {
+      "scenario": "UPI refund approval request",
+      "scanner": "upi",
+      "risk_score": 91,
+      "risk_level": "very high",
+      "model_probability": null,
+      "model_flagged": null,
+      "model_version": null,
+      "rule_indicators": [
+        "Payment to receive money",
+        "Collect request"
+      ]
+    }
+  ]
+}

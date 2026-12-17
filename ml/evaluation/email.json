@@ -1,0 +1,206 @@
+{
+  "scanner": "email",
+  "dataset": "Phishing Email Dataset, zefang-liu mirror, pinned revision 34085a0",
+  "positive_label": "phishing email",
+  "algorithm": "Linear SVM",
+  "threshold": 0.55,
+  "seed": 42,
+  "trained_at": "2026-12-17T16:36:56.567716+00:00",
+  "versions": {
+    "python": "3.13.5",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "features": "word and bigram TF-IDF",
+  "split": {
+    "train": {
+      "rows": 8303,
+      "groups": 7686,
+      "positives": 3101
+    },
+    "calibration": {
+      "rows": 2734,
+      "groups": 2562,
+      "positives": 1021
+    },
+    "validation": {
+      "rows": 2784,
+      "groups": 2562,
+      "positives": 1042
+    },
+    "test": {
+      "rows": 3475,
+      "groups": 3203,
+      "positives": 1298
+    }
+  },
+  "eda": {
+    "raw_rows": 18650,
+    "missing_text_or_label": 16,
+    "raw_labels": {
+      "0": 11322,
+      "1": 7328
+    },
+    "source_sha256": "18ef4fff1acb8986f0ab01e83ede6025420c829656af5a377560fce17e153b97",
+    "conflicting_rows": 533,
+    "exact_duplicates_removed": 802,
+    "used_rows": 17296,
+    "used_labels": {
+      "0": 10834,
+      "1": 6462
+    },
+    "text_length_quantiles": {
+      "0.0": 4.0,
+      "0.25": 426.0,
+      "0.5": 889.0,
+      "0.75": 1912.0,
+      "0.95": 6433.25,
+      "1.0": 17100889.0
+    }
+  },
+  "validation_comparison": {
+    "Logistic regression": {
+      "threshold": 0.5,
+      "accuracy": 0.9737787356321839,
+      "precision": 0.9618684461391802,
+      "recall": 0.9683301343570058,
+      "f1": 0.9650884744141559,
+      "macro_f1": 0.9720466818432585,
+      "roc_auc": 0.9956775255569194,
+      "average_precision": 0.9921805805110764,
+      "brier": 0.021150233365456135,
+      "false_positive_rate": 0.022962112514351322,
+      "false_negative_rate": 0.03166986564299424,
+      "confusion_matrix": [
+        [
+          1702,
+          40
+        ],
+        [
+          33,
+          1009
+        ]
+      ]
+    },
+    "Linear SVM": {
+      "threshold": 0.55,
+      "accuracy": 0.9806034482758621,
+      "precision": 0.975,
+      "recall": 0.9731285988483686,
+      "f1": 0.9740634005763689,
+      "macro_f1": 0.979286433506773,
+      "roc_auc": 0.9981770242248084,
+      "average_precision": 0.9970552464888149,
+      "brier": 0.015102594080276,
+      "false_positive_rate": 0.014925373134328358,
+      "false_negative_rate": 0.026871401151631478,
+      "confusion_matrix": [
+        [
+          1716,
+          26
+        ],
+        [
+          28,
+          1014
+        ]
+      ]
+    },
+    "Multinomial naive Bayes": {
+      "threshold": 0.55,
+      "accuracy": 0.9741379310344828,
+      "precision": 0.9619047619047619,
+      "recall": 0.9692898272552783,
+      "f1": 0.9655831739961759,
+      "macro_f1": 0.9724348551223687,
+      "roc_auc": 0.9962141161900523,
+      "average_precision": 0.9937701457649969,
+      "brier": 0.020835925682512052,
+      "false_positive_rate": 0.022962112514351322,
+      "false_negative_rate": 0.030710172744721688,
+      "confusion_matrix": [
+        [
+          1702,
+          40
+        ],
+        [
+          32,
+          1010
+        ]
+      ]
+    }
+  },
+  "test": {
+    "accuracy": 0.9824460431654676,
+    "precision": 0.973221117061974,
+    "recall": 0.9799691833590138,
+    "f1": 0.9765834932821497,
+    "macro_f1": 0.9812721839253096,
+    "roc_auc": 0.9975917863813663,
+    "average_precision": 0.995380003394092,
+    "brier": 0.014032471013546549,
+    "false_positive_rate": 0.01607717041800643,
+    "false_negative_rate": 0.020030816640986132,
+    "confusion_matrix": [
+      [
+        2142,
+        35
+      ],
+      [
+        26,
+        1272
+      ]
+    ]
+  },
+  "calibration_curve": {
+    "predicted": [
+      4.297769631611965e-05,
+      0.00033058950691042363,
+      0.0012805498381411348,
+      0.005202037629996728,
+      0.1019505127439994,
+      0.9323344248419054,
+      0.9982760349261428,
+      0.9998580774507314
+    ],
+    "observed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.06912442396313365,
+      0.9308755760368663,
+      0.988479262672811,
+      1.0
+    ]
+  },
+  "risk_band_positive_rates": [
+    {
+      "lower": 0,
+      "upper": 0.3,
+      "rows": 2131,
+      "positive_rate": 0.005631159080244017
+    },
+    {
+      "lower": 0.3,
+      "upper": 0.6,
+      "rows": 44,
+      "positive_rate": 0.4318181818181818
+    },
+    {
+      "lower": 0.6,
+      "upper": 0.8,
+      "rows": 42,
+      "positive_rate": 0.7142857142857143
+    },
+    {
+      "lower": 0.8,
+      "upper": 1,
+      "rows": 1258,
+      "positive_rate": 0.9833068362480127
+    }
+  ],
+  "checksum": "e198f3a48eb64cbe3d5b38b2129f802a84fa95b024fd2d7beb9280347b4152ff",
+  "version": "e198f3a48eb64cbe",
+  "file": "email-e198f3a48eb64cbe.joblib"
+}

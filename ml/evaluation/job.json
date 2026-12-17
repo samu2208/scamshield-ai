@@ -1,0 +1,206 @@
+{
+  "scanner": "job",
+  "dataset": "Employment Scam Aegean Dataset, Vidros et al. (2017), DOI 10.3390/fi9010006",
+  "positive_label": "fraudulent recruitment",
+  "algorithm": "Linear SVM",
+  "threshold": 0.2,
+  "seed": 42,
+  "trained_at": "2026-12-17T16:37:15.099284+00:00",
+  "versions": {
+    "python": "3.13.5",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "features": "word and bigram TF-IDF",
+  "split": {
+    "train": {
+      "rows": 7686,
+      "groups": 4963,
+      "positives": 332
+    },
+    "calibration": {
+      "rows": 2376,
+      "groups": 1655,
+      "positives": 101
+    },
+    "validation": {
+      "rows": 2425,
+      "groups": 1655,
+      "positives": 105
+    },
+    "test": {
+      "rows": 3250,
+      "groups": 2069,
+      "positives": 139
+    }
+  },
+  "eda": {
+    "raw_rows": 17880,
+    "missing_text_or_label": 0,
+    "raw_labels": {
+      "0": 17014,
+      "1": 866
+    },
+    "source_sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+    "conflicting_rows": 0,
+    "exact_duplicates_removed": 2143,
+    "used_rows": 15737,
+    "used_labels": {
+      "0": 15060,
+      "1": 677
+    },
+    "text_length_quantiles": {
+      "0.0": 14.0,
+      "0.25": 1089.0,
+      "0.5": 1705.0,
+      "0.75": 2396.0,
+      "0.95": 3882.199999999999,
+      "1.0": 14962.0
+    }
+  },
+  "validation_comparison": {
+    "Logistic regression": {
+      "threshold": 0.2,
+      "accuracy": 0.9624742268041238,
+      "precision": 0.5921052631578947,
+      "recall": 0.42857142857142855,
+      "f1": 0.4972375690607735,
+      "macro_f1": 0.7388736570941049,
+      "roc_auc": 0.8836740558292283,
+      "average_precision": 0.4873930772029952,
+      "brier": 0.029839821352683368,
+      "false_positive_rate": 0.013362068965517242,
+      "false_negative_rate": 0.5714285714285714,
+      "confusion_matrix": [
+        [
+          2289,
+          31
+        ],
+        [
+          60,
+          45
+        ]
+      ]
+    },
+    "Linear SVM": {
+      "threshold": 0.2,
+      "accuracy": 0.9657731958762886,
+      "precision": 0.6666666666666666,
+      "recall": 0.41904761904761906,
+      "f1": 0.5146198830409356,
+      "macro_f1": 0.7484405249784717,
+      "roc_auc": 0.863111658456486,
+      "average_precision": 0.5164291864995247,
+      "brier": 0.029059935294584935,
+      "false_positive_rate": 0.009482758620689655,
+      "false_negative_rate": 0.580952380952381,
+      "confusion_matrix": [
+        [
+          2298,
+          22
+        ],
+        [
+          61,
+          44
+        ]
+      ]
+    },
+    "Multinomial naive Bayes": {
+      "threshold": 0.15,
+      "accuracy": 0.9505154639175257,
+      "precision": 0.3972602739726027,
+      "recall": 0.2761904761904762,
+      "f1": 0.3258426966292135,
+      "macro_f1": 0.6500788825611821,
+      "roc_auc": 0.8157799671592775,
+      "average_precision": 0.2959048059460866,
+      "brier": 0.03589125244208475,
+      "false_positive_rate": 0.01896551724137931,
+      "false_negative_rate": 0.7238095238095238,
+      "confusion_matrix": [
+        [
+          2276,
+          44
+        ],
+        [
+          76,
+          29
+        ]
+      ]
+    }
+  },
+  "test": {
+    "accuracy": 0.9658461538461538,
+    "precision": 0.648936170212766,
+    "recall": 0.43884892086330934,
+    "f1": 0.5236051502145923,
+    "macro_f1": 0.7529466631877174,
+    "roc_auc": 0.8968339311193283,
+    "average_precision": 0.5256979165336672,
+    "brier": 0.028296949412329093,
+    "false_positive_rate": 0.010607521697203472,
+    "false_negative_rate": 0.5611510791366906,
+    "confusion_matrix": [
+      [
+        3078,
+        33
+      ],
+      [
+        78,
+        61
+      ]
+    ]
+  },
+  "calibration_curve": {
+    "predicted": [
+      0.003527963223361537,
+      0.006430277583895356,
+      0.00926761849069391,
+      0.012513918664798606,
+      0.016706915333434522,
+      0.023122430823353815,
+      0.03741469833945082,
+      0.19752003860768774
+    ],
+    "observed": [
+      0.0,
+      0.0024630541871921183,
+      0.009852216748768473,
+      0.007389162561576354,
+      0.009852216748768473,
+      0.022167487684729065,
+      0.059113300492610835,
+      0.23095823095823095
+    ]
+  },
+  "risk_band_positive_rates": [
+    {
+      "lower": 0,
+      "upper": 0.3,
+      "rows": 3176,
+      "positive_rate": 0.0267632241813602
+    },
+    {
+      "lower": 0.3,
+      "upper": 0.6,
+      "rows": 34,
+      "positive_rate": 0.6470588235294118
+    },
+    {
+      "lower": 0.6,
+      "upper": 0.8,
+      "rows": 14,
+      "positive_rate": 0.6428571428571429
+    },
+    {
+      "lower": 0.8,
+      "upper": 1,
+      "rows": 26,
+      "positive_rate": 0.8846153846153846
+    }
+  ],
+  "checksum": "8fbed1fba632113d0a2a5f451b577c4be61e262c3bf0d4e0ba6683b4e499a92f",
+  "version": "8fbed1fba632113d",
+  "file": "job-8fbed1fba632113d.joblib"
+}
