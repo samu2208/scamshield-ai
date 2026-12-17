@@ -1,0 +1,8 @@
+# Attribution
+
+- Reference concept and comparison: krishgoswami1709-lab, [Fake Job Posting Detection System](https://github.com/krishgoswami1709-lab/fake-job-posting-detection/tree/e65a0788737dd9f9ff7beaa6e92ab0d664f434a2). The reference README declares MIT and the audited tree has no complete license notice. ScamShield incorporates no source code, application design assets, training artifacts or reported metrics from that project.
+- Model research: UCI SMS Spam Collection, UCI PhiUSIIL, University of the Aegean EMSCAD and the English Phishing Email Dataset. Attribution, source revisions and rights details are in [DATASETS.md](DATASETS.md).
+- [Chart.js 4.5.1](https://github.com/chartjs/Chart.js/tree/v4.5.1) is bundled under MIT. The original notice is in [app/static/vendor/chart.LICENSE.md](app/static/vendor/chart.LICENSE.md).
+- Six icons from [Lucide 0.468.0](https://github.com/lucide-icons/lucide/tree/0.468.0) are bundled under the supplied ISC notice in [app/static/icons/LICENSE](app/static/icons/LICENSE).
+- The app depends on Flask and its extensions, SQLAlchemy, PyMySQL, pandas, SciPy, scikit-learn, Joblib, ReportLab and the packages declared in [requirements.txt](requirements.txt). Those dependencies retain their own licenses.
+- Indian reporting and UPI guidance references the [Ministry of Home Affairs / I4C](https://mrm-ncrp.mha.gov.in/restoration/), [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/), [NPCI fraud awareness](https://www.npci.org.in/fraud-awareness), and [NDRF awareness resources](https://ndrf.mha.gov.in/en/cyberawareness/cyber-awreness.html).
