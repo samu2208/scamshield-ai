@@ -1,0 +1,21 @@
+services:
+  app:
+    environment:
+      APP_ENV: production
+      TRUSTED_HOSTS: "127.0.0.1,${SCAMSHIELD_HOST:?Set the public hostname}"
+      TRUST_PROXY: "1"
+    ports: !reset []
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      SCAMSHIELD_HOST: "${SCAMSHIELD_HOST:?Set the public hostname}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy-data:/data
+    ports: ["80:80", "443:443"]
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [web]
+volumes:
+  proxy-data:

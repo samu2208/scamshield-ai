@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.env.*
+__pycache__
+**/__pycache__
+.coverage
+.pytest_cache
+.ruff_cache
+ml/datasets
+ml/artifacts
+screenshots

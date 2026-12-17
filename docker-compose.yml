@@ -1,0 +1,75 @@
+name: scamshield
+
+x-app-image: &app-image
+  build: .
+  image: scamshield-ai:local
+
+x-app-env: &app-env
+  APP_ENV: development
+  SECRET_KEY: "${SECRET_KEY:?Set SECRET_KEY in the Docker environment file}"
+  DATABASE_URL: "mysql+pymysql://scamshield:${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}@mysql:3306/scamshield_db?charset=utf8mb4"
+  RATELIMIT_STORAGE_URI: redis://redis:6379/0
+  TRUSTED_HOSTS: localhost,127.0.0.1
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: scamshield_db
+      MYSQL_USER: scamshield
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -u scamshield --password=\"$$MYSQL_PASSWORD\" -h 127.0.0.1 scamshield_db -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [data]
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks: [data]
+  migrate:
+    <<: *app-image
+    environment: *app-env
+    command: ["flask", "--app", "run.py", "db", "upgrade"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [data]
+  app:
+    <<: *app-image
+    environment: *app-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    volumes:
+      - model-data:/srv/scamshield/ml/artifacts:ro
+    ports: ["127.0.0.1:5080:8000"]
+    networks: [data, web]
+  train:
+    <<: *app-image
+    profiles: [tools]
+    command: ["sh", "-c", "python -m ml.fetch_datasets && python -m ml.train_all"]
+    volumes:
+      - model-data:/srv/scamshield/ml/artifacts
+      - training-data:/srv/scamshield/ml/datasets
+    networks: [training]
+
+networks:
+  data:
+    internal: true
+  training:
+  web:
+volumes:
+  mysql-data:
+  model-data:
+  training-data:
