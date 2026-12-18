@@ -29,7 +29,7 @@
 </div>
 {% if scan_id %}<section class="panel spaced"><h2>Was this assessment accurate?</h2>
 <form class="stack" method="post" action="{{ url_for('main.feedback', scan_id=scan_id) }}" data-feedback="{{ scan_id }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-<label>Feedback<select name="feedback_type" required><option value="">Choose a response</option>{% for kind in ['correct','incorrect','false positive','false negative'] %}<option>{{ kind }}</option>{% endfor %}</select></label>
+<label><span id="feedback-label">Feedback</span><select name="feedback_type" aria-labelledby="feedback-label" required><option value="">Choose a response</option>{% for kind in ['correct','incorrect','false positive','false negative'] %}<option>{{ kind }}</option>{% endfor %}</select></label>
 <label>Comments <small>Optional</small><textarea name="comments" rows="2" maxlength="1000"></textarea></label><div><button class="secondary">Send feedback</button></div><p class="notice" data-feedback-status role="status" hidden></p></form>
 </section>{% endif %}
 {% endblock %}

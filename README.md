@@ -27,6 +27,14 @@ Guest scans are ephemeral. A signed-in user can opt in to saved redacted history
 
 ## Run it locally
 
+For an existing installation with the local Docker MySQL container, open Docker Desktop, then run:
+
+```sh
+bash scripts/start-local.sh
+```
+
+The script starts the database, waits for its connection, applies migrations and starts Flask if it is not already serving the app. [Local database connection details](docs/deployment.md#existing-local-installation).
+
 On a fresh machine, follow the [macOS and MySQL setup](docs/deployment.md#native-macos) to create a database and configure `.env`. Then, from the project directory:
 
 ```sh

@@ -38,3 +38,11 @@ Audited the public reference with `git clone --depth=1`, `git rev-parse HEAD`, t
 - Automatic routing and UPI use experimental rules. Suitable labeled Indian training data was unavailable for those tasks. Job and email research corpora and weights are local only. The SMS, URL and email benchmarks do not establish performance on current Indian incidents.
 - The Docker build remains to be verified on a healthy Docker backend. The two larger optional CSVs were removed after training to reclaim disk space. The benchmark reports retain their checksums, and the fetch helper can download them again.
 - Commits are local. GitHub publication and GitHub-hosted CI require repository authorization.
+
+## 2026-12-18 — local installation follow-up
+
+- Restored the existing MySQL 8.4.13 container after Docker Desktop became available. Applied migrations, verified no schema drift and reran the MySQL workflow successfully.
+- Added `bash scripts/start-local.sh` for the existing local installation. Verified that it started the database, waited for its connection, applied migrations and detected the running Flask service. Documented the Workbench connection and administrator setup.
+- Reran all 55 tests with 89.70% application coverage. Ruff checks passed. Verified Gunicorn on an isolated loopback port with the native MySQL database and all four model artifacts.
+- Corrected the accessible feedback dropdown name, then successfully completed the desktop/mobile browser test against MySQL, including feedback submission.
+- Full Compose image verification remains pending. The host had approximately 710 MiB available during the follow-up, and previous builds exhausted Docker storage and interrupted MySQL. The existing database and native app remain operational.

@@ -1,5 +1,25 @@
 # Deployment
 
+## Existing local installation
+
+For the configured macOS development environment, the MySQL 8.4 container is named `scamshield-mysql-local`. Open Docker Desktop and run the following from the project directory:
+
+```sh
+bash scripts/start-local.sh
+```
+
+Open [ScamShield AI](http://127.0.0.1:5000). Check the [database readiness endpoint](http://127.0.0.1:5000/api/v1/health) for MySQL status.
+
+To connect with MySQL Workbench, enter hostname `127.0.0.1`, port `33316`, username `scamshield`, and default schema `scamshield_db`. Use the password in your local `DATABASE_URL` in `.env`. Keep this file private.
+
+For command-line access:
+
+```sh
+docker exec -it scamshield-mysql-local mysql -u scamshield -p scamshield_db
+```
+
+Enter the configured password and run `SHOW TABLES;`. To create your own administrator account, run `.venv/bin/flask --app run.py create-admin` and choose your username, email and password at the prompts.
+
 ## Native macOS
 
 Install Git, Python 3.13 and MySQL 8.4 through Homebrew if they are unavailable. A locally running compatible MySQL server also works. [Python formula](https://formulae.brew.sh/formula/python@3.13) · [MySQL formula](https://formulae.brew.sh/formula/mysql@8.4).
